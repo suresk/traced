@@ -68,31 +68,8 @@ fig.tight_layout(pad=0.4)
 save(fig, "ch14-rates.png")
 
 # 14.4 A network that memorizes: 300 training images, and 5,000 it never trains on.
-import sys  # noqa: E402
-
-import torch.nn.functional as F  # noqa: E402
-from torchvision import datasets  # noqa: E402
-
-sys.path.insert(0, "chapters")
-from cnn import Net  # noqa: E402
-
-train = datasets.MNIST("data", train=True, download=True)
-X, Y = (train.data.float() / 255).unsqueeze(1), train.targets
-xs, ys, xv, yv = X[:300], Y[:300], X[55000:], Y[55000:]
-small = Net()
-small.load_state_dict(torch.load("weights/cnn-init.pt"))
-opt = torch.optim.SGD(small.parameters(), lr=0.2)
-at, seen, held = [], [], []
-for step in range(201):
-    if step % 5 == 0:
-        with torch.no_grad():
-            at.append(step)
-            seen.append(F.cross_entropy(small(xs), ys).item())
-            held.append(F.cross_entropy(small(xv), yv).item())
-    loss = F.cross_entropy(small(xs), ys)
-    opt.zero_grad()
-    loss.backward()
-    opt.step()
+# The run is train_heldout.py's, measured every 5 steps.
+at, seen, held, _ = zip(*torch.load("weights/cnn-heldout.pt")["rows"])
 low = min(range(len(held)), key=held.__getitem__)
 fig, ax = plt.subplots(figsize=(4.6, 2.3))
 ax.plot(at, held, color=TEAL, lw=1.2)

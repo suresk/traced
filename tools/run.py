@@ -87,8 +87,8 @@ def run(stem):
     return outputs
 
 
-# A listing that trains as it runs gives slightly different numbers on each platform. Its
-# chapter script says so with a line `# @tolerance <listing> <tol>`.
+# A chapter script can loosen the comparison for one listing with a line
+# `# @tolerance <listing> <tol>`. No chapter needs it at present.
 TOLERANCE = re.compile(r"^# @tolerance\s+([\w-]+)\s+([\d.e-]+)\s*$", re.M)
 
 
@@ -97,10 +97,18 @@ def tolerances(stem):
 
 
 def same(a, b, tol=2e-4):
-    """Equal text, with each decimal number allowed to differ by tol (relative above 1)."""
+    """Equal text, with each decimal number allowed to differ by tol (relative above 1), or by
+    one unit in its last printed place if that is more: 0.78 and 0.79 are the same value
+    rounded on two processors."""
     if NUMBER.sub("#", a) != NUMBER.sub("#", b):
         return False
-    return all(abs(float(x) - float(y)) <= tol * max(1.0, abs(float(y))) for x, y in zip(NUMBER.findall(a), NUMBER.findall(b)))
+
+    def close(x, y):
+        mantissa = y.lower().split("e")[0]
+        last_place = 10.0 ** -len(mantissa.partition(".")[2]) if "e" not in y.lower() else 0.0
+        return abs(float(x) - float(y)) <= max(tol * max(1.0, abs(float(y))), 1.01 * last_place)
+
+    return all(close(x, y) for x, y in zip(NUMBER.findall(a), NUMBER.findall(b)))
 
 
 def check(stem, update=False, show=False):

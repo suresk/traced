@@ -200,35 +200,21 @@ print("test ", (out_t.argmax(dim=1) == Yt).float().mean(), F.cross_entropy(out_t
 
 assert (out.argmax(dim=1) == Y).sum() == 59115
 
-# These two listings train as they run, so their last digits differ between platforms.
-# @tolerance memorize 0.02
-# @tolerance once 0.02
-
 # @listing memorize
-import copy
-
-xs, ys = X[:300], Y[:300]  # all this network will train on
-xv, yv = X[55000:], Y[55000:]  # 5,000 images it never trains on
-small = untrained()
-opt = torch.optim.SGD(small.parameters(), lr=0.2)
-best, kept = 99.0, None
+run = torch.load("weights/cnn-heldout.pt")
 print("step  train   held out  held-out accuracy")
-for step in range(201):
+for step, seen, held, right in run["rows"]:
     if step % 25 == 0:
-        with torch.no_grad():
-            seen, out_v = F.cross_entropy(small(xs), ys).item(), small(xv)
-        held = F.cross_entropy(out_v, yv).item()
-        right = (out_v.argmax(dim=1) == yv).float().mean().item()
         print(f"{step:<6}{seen:.4f}  {held:.4f}    {right:.4f}")
-        if held < best:
-            best, kept, kept_step = held, copy.deepcopy(small.state_dict()), step
-    loss = F.cross_entropy(small(xs), ys)
-    opt.zero_grad()
-    loss.backward()
-    opt.step()
 # @end
 
-assert kept_step == 75 and abs(best - 0.4270) < 5e-3 and seen < 0.01 and held > best + 0.1
+# The record is train_heldout.py's run: 300 training images, 5,000 held out, 200 steps.
+xs, ys = X[:300], Y[:300]
+xv, yv = X[55000:], Y[55000:]
+kept_step, best = run["kept_step"], min(row[2] for row in run["rows"])
+assert len(run["rows"]) == 41 and step == 200  # measured every 5 steps; the last row is step 200
+assert kept_step == 75 and abs(best - 0.4270) < 5e-4 and seen < 0.01 and held > best + 0.1
+assert run["rows"][15][0] == 75 and run["rows"][15][2] == best
 assert 0.86 < right < 0.89  # held-out accuracy stays near 87 percent while the held-out loss climbs
 
 # Past step 75 the network gets no more held-out images wrong; it grows surer of its mistakes.
@@ -239,19 +225,23 @@ def wrong_loss(net):
     return int(miss.sum()), each_loss[miss].mean().item()
 
 
-early = untrained()
-early.load_state_dict(kept)
+early, late = untrained(), untrained()
+early.load_state_dict(run["kept"])
+late.load_state_dict(run["last"])
 n75, l75 = wrong_loss(early)
-n200, l200 = wrong_loss(small)
+n200, l200 = wrong_loss(late)
 assert n200 <= n75 and abs(l75 - 2.66) < 0.05 and abs(l200 - 4.13) < 0.05  # "about 2.7", "about 4.1"
-# The prose quotes this listing loosely, because it trains as it runs: about 0.10 and under
-# 0.01 on the 300 images, about 0.43 and about 0.54 on the held-out ones.
+# The prose rounds the table: about 0.10 and under 0.01 on the 300 images, about 0.43 and
+# about 0.54 on the held-out ones. The saved weights give the recorded losses back.
 with torch.no_grad():
     assert abs(F.cross_entropy(early(xs), ys).item() - 0.10) < 0.01 and abs(held - 0.54) < 0.01
+    assert abs(F.cross_entropy(early(xv), yv).item() - best) < 1e-4
+    assert abs(F.cross_entropy(late(xv), yv).item() - held) < 1e-4
 
 # @listing once
-print(kept_step)
-small.load_state_dict(kept)
+print(run["kept_step"])
+small = untrained()
+small.load_state_dict(run["kept"])
 with torch.no_grad():
     out_t = small(Xt)
 print((out_t.argmax(dim=1) == Yt).float().mean(), F.cross_entropy(out_t, Yt))
