@@ -1,0 +1,20 @@
+{
+ "setup": "torch.Size([60000, 1, 28, 28]) torch.Size([10000, 1, 28, 28])",
+ "batch": "tensor([5, 0, 4, 1, 9, 2, 1, 3, 1, 4])\ntensor(2.2996, grad_fn=<NllLossBackward0>)",
+ "each": "torch.Size([64, 5258])\nTrue",
+ "cancel": "tensor(2.7168) tensor(3.0337) tensor(3.3830)\ntensor(0.3452)",
+ "step": "tensor(0.1192)\n0.274655 0.274654\ntensor(2.2937)",
+ "optimizer": "True",
+ "history": "7504 937.5\ntensor([2.2982, 2.2996, 2.2991, 2.2984, 2.2930])\ntensor(1.7388) tensor(0.5001) tensor(0.1428)\ntensor(0.0530)\ntensor([0.9618, 0.9650, 0.9740, 0.9800, 0.9781, 0.9785, 0.9827, 0.9836])\ntensor(0.0017) tensor(0.3718)",
+ "filters": "step   filter 7  filter 2\n0      0.2747    0.2315\n10     0.2716    0.2307\n30     0.2692    0.2331\n100    0.3150    0.3067\n300    0.3698    0.3745\n1000   0.4704    0.4485\n3000   0.5669    0.5907\n7504   0.6583    0.7664",
+ "rates": "run         first   last   test acc  dead 1st-layer filters\nsgd 0.005   2.287  0.648  0.8569    0\nsgd 0.05    1.769  0.161  0.9618    0\nsgd 0.5     0.874  0.110  0.9707    0\nsgd 2       2.313  2.308  0.1010    3\nadam 0.001  1.481  0.120  0.9716    0",
+ "dead": "",
+ "wild": "step  loss    dead of 8  dead of 16\n1     2.3194  0          2\n2     2.5786  3          15\n3     2.2907  3          15\n4     2.3129  3          16\n5     2.3538  3          16",
+ "stuck": "tensor([ 0.1846,  0.1495,  0.0425,  0.3666, -0.1266, -0.2854, -0.1555,  0.0408,\n        -0.0735, -0.1471])\ntensor([ 0.1846,  0.1495,  0.0425,  0.3666, -0.1266, -0.2854, -0.1555,  0.0408,\n        -0.0735, -0.1471])\ntensor(True)\ntensor([    0,     0,     0, 10000,     0,     0,     0,     0,     0,     0])\ntensor(1010)",
+ "traintest": "train tensor(0.9852) tensor(0.0484)\ntest  tensor(0.9836) tensor(0.0499)",
+ "memorize": "step  train   held out  held-out accuracy\n0     2.2979  2.2942    0.1468\n25    1.9932  2.0218    0.6100\n50    0.2813  0.5185    0.8362\n75    0.0999  0.4270    0.8680\n100   0.0394  0.4443    0.8732\n125   0.0202  0.4735    0.8766\n150   0.0125  0.4984    0.8772\n175   0.0088  0.5184    0.8770\n200   0.0066  0.5354    0.8776",
+ "once": "75\ntensor(0.8371) tensor(0.5409)",
+ "ans-steps": "1 60000\n32 1875\n64 938\n128 469\n60000 1",
+ "ans-predict": "rate  predicted  measured\n0.05  2.2937     2.2937\n0.5   2.2400     2.2488\n5     1.7037     2.9460",
+ "ans-agree": "           size 1  size 2  cosine\nuntrained  0.3452  0.4975  0.3978\ntrained    0.3349  1.0851  0.3114"
+}

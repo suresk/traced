@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "ci/**"]
+  pull_request:
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      # Chapter 23 needs GPT-2's weights (548 MB); keep them between runs.
+      - uses: actions/cache@v4
+        id: gpt2
+        with:
+          path: weights/gpt2.safetensors
+          key: gpt2-safetensors
+          enableCrossOsArchive: true
+      - if: steps.gpt2.outputs.cache-hit != 'true'
+        run: |
+          curl -fL -o weights/gpt2.safetensors \
+            https://huggingface.co/openai-community/gpt2/resolve/main/model.safetensors
+      # Every chapter's script, checked against what the book prints.
+      - run: python tools/run.py
+        env:
+          MPLBACKEND: Agg

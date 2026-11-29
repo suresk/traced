@@ -1,0 +1,18 @@
+{
+ "setup": "torch.Size([10000, 10]) tensor(9836)",
+ "wrong": "tensor(5) tensor(9)\ntensor([  2.2990, -12.0620,  -5.2785,   0.0788,  -5.3727,   7.1456,   4.2602,\n        -12.3419,   6.5451,  10.1056])\ntensor([0.0004, 0.0000, 0.0000, 0.0000, 0.0000, 0.0478, 0.0027, 0.0000, 0.0262,\n        0.9229])",
+ "loss": "tensor(3.0402)\ntensor(0.0001)",
+ "table": "p       -log p   1 - p\n0.9999  0.0001   0.0001\n0.99    0.0101   0.0100\n0.9     0.1054   0.1000\n0.5     0.6931   0.5000\n0.1     2.3026   0.9000\n0.0478  3.0407   0.9522\n0.01    4.6052   0.9900\n0.001   6.9078   0.9990",
+ "tiny": "tensor([0., 1.])\ntensor(inf)\ntensor(120.)",
+ "logsumexp": "tensor(10.1859)\ntensor(3.0402)\ntensor(-3.0402)",
+ "ce": "tensor(3.0402)\ntensor(0.0001)",
+ "ce-bug": "tensor(2.4028)",
+ "batch": "torch.Size([10000])\ntensor([0.0001, 0.0000, 0.0009, 0.0002, 0.0001, 0.0006, 0.0193, 0.0028])\ntensor(0.0499) tensor(0.0499)",
+ "spread": "tensor(0.0002) tensor(7.5377) tensor(3073)\ntensor(8616) tensor(135)\ntensor(346.7522) tensor(499.3868)\ntensor(7.6768) tensor(322.3503)",
+ "one-weight": "tensor(9836) tensor(0)\n0.049939 0.049952",
+ "untrained": "tensor([0.1103, 0.0926, 0.0998, 0.1081, 0.0971, 0.0929, 0.0992, 0.1010, 0.1065,\n        0.0927])\ntensor(2.2955) 2.3026\ntensor(0.1373)",
+ "ans-uniform": "2.3026 6.9078 10.8249",
+ "ans-worst": "tensor(1) tensor(2)\ntensor(0.0005) 0.000533",
+ "ans-scale": "scale  mean p  mean loss\n0.5    0.9278  0.0940\n1.0    0.9740  0.0499\n2.0    0.9812  0.0660",
+ "ans-flip": "tensor(0.0803)\ntensor(22.2478)\n2.2e-10 tensor(22.2478)"
+}

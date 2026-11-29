@@ -1,0 +1,23 @@
+{
+ "rates": "b per unit of a  3.000\nc per unit of b  12.001\nc per unit of a  36.009",
+ "toy": "tensor(6., grad_fn=<MulBackward0>) tensor(36., grad_fn=<PowBackward0>)\ntensor(36.)",
+ "setup": "tensor(3.0402, grad_fn=<NllLossBackward0>)\ntensor(0.9487)",
+ "logit-nudge": "logit  slope\n9      0.9229\n5      -0.9522\n8      0.0262",
+ "logits": "tensor([[ 0.0004,  0.0000,  0.0000,  0.0000,  0.0000, -0.9522,  0.0027,  0.0000,\n          0.0262,  0.9229]])\ntensor([[0.0004, 0.0000, 0.0000, 0.0000, 0.0000, 0.0478, 0.0027, 0.0000, 0.0262,\n         0.9229]])",
+ "small": "1.0010005 0.0009995",
+ "fc-v": "torch.Size([1, 400])\nTrue\ntensor(307) tensor(0.4371)\ntensor(3.1232) tensor(-0.1798) tensor(0.2863)",
+ "fc-w": "torch.Size([10, 400])\nTrue\ntensor(-2.9738) tensor(2.8822)\ntensor(1780) tensor(178)",
+ "pool": "torch.Size([1, 16, 5, 5]) torch.Size([1, 16, 11, 11])\ntensor([[0.0000, 0.0000],\n        [0.0330, 3.1232]])\ntensor(0.4371)\ntensor([[0.0000, 0.0000],\n        [0.0000, 0.4371]])\ntensor(400) tensor(400)",
+ "relu": "tensor(3.1232) tensor(0.4371)\nTrue\ntensor(661) tensor(222)",
+ "conv-one": "144 16\ntensor(0.2102) tensor(0.2102)\ntensor(0.1984) tensor(0.0867)",
+ "conv-back": "torch.Size([1, 8, 13, 13])\nTrue",
+ "first": "tensor([[1.7292, 1.7062],\n        [0.4571, 0.3603]])\ntensor([[0.2102, 0.0000],\n        [0.0000, 0.0000]])\ntensor(1.7292) tensor(0.2102)\ntensor(810) 5408",
+ "weight": "torch.Size([26, 26]) torch.Size([26, 26])\ntensor(0.2102) tensor(0.9961) tensor(0.2094)\ntensor(0.9487)",
+ "filter": "tensor([[-0.6458, -0.4694,  0.3940],\n        [-0.4699, -0.1917,  0.7162],\n        [-0.3405,  0.2965,  0.9487]])\ntensor([[-0.6458, -0.4694,  0.3940],\n        [-0.4699, -0.1917,  0.7162],\n        [-0.3405,  0.2965,  0.9487]])",
+ "graph": "a1    ConvolutionBackward0\nr1    ReluBackward0\nh1    MaxPool2DWithIndicesBackward0\nv     ViewBackward0\nz     AddmmBackward0\nloss  NllLossBackward0",
+ "input": "torch.Size([1, 1, 28, 28])\ntensor(1.3209) (8, 18)\ntensor(0.) tensor(3.9967)",
+ "field": "tensor(57)\ntensor([ 6,  7,  8,  9, 10, 11, 12, 13])",
+ "ans-toy": "tensor(16., grad_fn=<PowBackward0>) tensor(32.)\ntensor(0., grad_fn=<PowBackward0>) tensor(0.)",
+ "ans-dead": "tensor([[0., 0., 0.],\n        [0., 0., 0.],\n        [0., 0., 0.]])\ntensor(0.) tensor(0.)",
+ "ans-twice": "True"
+}

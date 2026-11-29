@@ -1,0 +1,15 @@
+{
+ "setup": "",
+ "loop": "torch.Size([26, 26])\ntensor(2.9882) tensor(-2.9882)",
+ "region": "tensor([[-1.0549, -1.6784, -1.9412, -1.4510, -0.9686],\n        [-1.8667, -2.8627, -2.9882, -2.9882, -2.9373],\n        [ 0.3451,  0.6863,  0.7647,  0.0824, -1.0078],\n        [ 1.8667,  2.8627,  2.9882,  2.9882,  2.8706],\n        [ 0.7098,  0.9922,  1.1765,  1.3686,  1.9765],\n        [ 0.0000,  0.0000,  0.0000,  0.0000,  0.0667]])",
+ "conv": "torch.Size([1, 1, 26, 26])\nTrue",
+ "learned": "torch.Size([1, 1, 3, 3]) torch.Size([1])\ntorch.Size([1, 1, 26, 26]) tensor(2.1595) tensor(-0.0067)\ntensor(2.1954) (25, 11)",
+ "shift": "tensor(0.)\nTrue\ntensor(2.9882) tensor(2.9882)\nTrue",
+ "sizes": "torch.Size([1, 1, 24, 24])\ntorch.Size([1, 1, 1, 1])",
+ "padding": "torch.Size([1, 1, 28, 28])\nTrue\nTrue",
+ "stride": "torch.Size([1, 1, 13, 13])\nTrue",
+ "ans-sizes": "torch.Size([1, 1, 9, 9])\ntorch.Size([1, 1, 14, 14])\ntorch.Size([1, 64, 112, 112])",
+ "ans-cover": "tensor([1., 2., 3., 3.])\ntensor([2., 4., 6., 6.])\ntensor(9.) tensor(6084.)\nTrue",
+ "ans-blur": "tensor(0.9229) tensor(1.)\ntensor(71.5843) tensor(72.3686)",
+ "ans-stride-shift": "True\n[False, False]\nTrue"
+}

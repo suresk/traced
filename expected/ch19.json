@@ -1,0 +1,18 @@
+{
+ "setup": "",
+ "all": "torch.Size([14, 8]) torch.Size([14, 8]) torch.Size([14, 14])\ntensor(7.0302) tensor(4.6294)",
+ "future": "tensor([ 4.6294, -1.8300, -4.8685, -4.8698,  2.0895])\n['went', 'to', 'the', 'store', ',']",
+ "mask": "tensor([[0, 1, 1, 1, 1, 1],\n        [0, 0, 1, 1, 1, 1],\n        [0, 0, 0, 1, 1, 1],\n        [0, 0, 0, 0, 1, 1]], dtype=torch.int32)\ntensor([-1.1396, -0.0819,  1.0986,    -inf,    -inf])",
+ "weights": "torch.Size([14, 14]) tensor([1.0000, 1.0000, 1.0000, 1.0000])\ntensor([1., 0., 0.])\ntensor([0.0754, 0.2172, 0.7073, 0.0000, 0.0000])\ntensor(0.9665) tensor(0.9604)",
+ "out": "torch.Size([14, 8])",
+ "causal": "a\nTrue\nFalse",
+ "order": "True True\nFalse",
+ "second": "tensor([0.0068, 0.0269, 0.8752, 0.0413, 0.0181, 0.0026, 0.0016, 0.0010, 0.0018,\n        0.0019, 0.0025, 0.0147, 0.0020, 0.0037])\nand John",
+ "both": "pos token  head 0       head 1\n0  When   When  1.00   When  1.00\n1  Mary   Mary  1.00   Mary  0.98\n2  and    and   0.71   and   0.99\n3  John   and   0.50   Mary  0.61\n4  went   and   0.62   went  0.84\n5  to     went  0.96   and   0.45\n6  the    went  0.95   and   0.40\n7  store  went  0.86   the   0.47\n8  ,      and   0.72   John  0.45\n9  John   and   0.75   ,     0.55\n10 gave   gave  0.32   gave  0.53\n11 a      and   0.73   the   0.40\n12 drink  the   0.25   the   0.47\n13 to     John  0.97   and   0.88",
+ "fixed": "True True\ntensor(0.8778)\ntensor(2.3105) tensor(2.3789) tensor(0.0962)",
+ "combine": "torch.Size([14, 16])\nTrue\nTrue",
+ "shapes": "torch.Size([1, 14, 48])\ntorch.Size([1, 2, 14, 8])\ntorch.Size([1, 2, 14, 14])\nTrue True",
+ "ans-shapes": "2352 64 28224\n1048576 150994944",
+ "ans-nomask": "tensor([0.0456, 0.0812, 0.4399]) tensor(2)\nTrue",
+ "ans-count": "1088\n[(48, 16), (48,), (16, 16), (16,)]"
+}

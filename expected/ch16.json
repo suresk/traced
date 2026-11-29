@@ -1,0 +1,15 @@
+{
+ "words": "55\n[',', '.', 'After', 'Anna', 'Ben', 'Emma', 'Finn', 'Jack', 'John', 'Kate']\n12 8 50 0",
+ "encode": "14\n[20, 12, 23, 8, 52, 50, 49, 48, 0, 8, 34, 22, 31, 50]\nWhen Mary and John went to the store , John gave a drink to",
+ "training": "After Anna and Rosa arrived at the market, Rosa handed the book to Anna.\nWhen John and Rosa went to the park, Rosa gave a drink to John.\nAnna and Omar were at the library. Anna passed a letter to Omar.\nAfter Jack and Lily arrived at the store, Jack handed the letter to Lily.\nThe coin was in the market when Kate arrived.",
+ "unknown": "no id for 'Alice'",
+ "onehot": "torch.Size([14]) torch.int64\ntorch.Size([14, 55]) tensor([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1])\ntensor([20, 12, 23,  8, 52, 50, 49, 48,  0,  8, 34, 22, 31, 50])",
+ "gpt2": "50257\n14\n[2215, 5335, 290, 1757, 1816, 284, 262, 3650, 11, 1757, 2921, 257, 4144, 284]\nWhen| Mary| and| John| went| to| the| store|,| John| gave| a| drink| to",
+ "pieces": "'Mary'            ['Mary']\n' Mary'           [' Mary']\n' mary'           [' m', 'ary']\n' strawberries'   [' strawberries']\n'strawberries'    ['st', 'raw', 'berries']\n' tokenization'   [' token', 'ization']",
+ "pairs": "When  -> Mary\nMary  -> and\nand   -> John\nJohn  -> went\nwent  -> to\n13",
+ "batch": "14 torch.Size([2, 14]) torch.int64",
+ "preview": "torch.Size([2, 14, 55])\nMary tensor(0.9940)\nOmar",
+ "ans-encode": "[18, 37, 51, 36, 49, 33, 54, 16, 25, 1]\nThe drink was in the store when Mary arrived .",
+ "ans-count": "2317809042866461181640625\n2.3e+24 6.6e+65",
+ "ans-length": "146 25 28 5.2"
+}

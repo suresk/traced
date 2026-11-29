@@ -1,0 +1,10 @@
+# The versions Deep Learning, Traced was printed from. Newer ones should work; a number may
+# then differ from the page in its last digit.
+torch==2.15.0
+torchvision==0.29.2
+matplotlib==3.11.2
+numpy==2.5.5
+pillow==13.0.0
+tiktoken==0.14.0      # Chapters 16 and 23
+safetensors==0.8.0    # Chapter 23
+pytest==9.2.0         # only to run the checks

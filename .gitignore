@@ -1,0 +1,7 @@
+data/
+__pycache__/
+*.pyc
+.pytest_cache/
+weights/gpt2.safetensors
+figures/out/
+.venv/

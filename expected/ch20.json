@@ -1,0 +1,20 @@
+{
+ "setup": "torch.Size([14, 16])",
+ "residual": "torch.Size([14, 16]) torch.Size([14, 16])\ntensor(5.9577) tensor(3.4712) tensor(4.9260)",
+ "norm": "tensor(-0.4570) tensor(1.4176)\ntensor(0.0000) tensor(1.0000)\nTrue",
+ "mlp": "torch.Size([14, 64]) torch.Size([14, 16]) torch.Size([14, 16])\nTrue",
+ "gelu": "tensor([0.0000, 0.0000, 0.0000, 0.0000, 0.5000, 1.0000, 3.0000])\ntensor([-0.0036, -0.1588, -0.1543,  0.0000,  0.3457,  0.8412,  2.9964])",
+ "second": "torch.Size([2, 14, 14])\n0 1 Mary tensor(0.9110)\n1 3 John tensor(0.9099)",
+ "stories": "torch.Size([2000, 14])\nAfter Rosa and Finn arrived at the station , Finn handed the drink to -> Rosa\nAfter Rosa and Lily arrived at the market , Rosa handed the apple to -> Lily",
+ "run": "torch.Size([2000, 55]) torch.Size([2000, 2, 2, 8])\nTrue\n0.9975",
+ "where": "head  position  mean weight  lowest\n0.0   9         0.87         0.52\n0.1   2         0.88         0.77\n1.0   1         0.78         0.37\n1.1   3         0.91         0.54",
+ "zero": "head  P(Mary)  top\nnone  0.994    Mary\n0.0   0.529    Mary\n0.1   0.327    Sam\n1.0   0.060    Tom\n1.1   0.585    Mary",
+ "ablate": "torch.Size([2, 2, 8])\nhead  zeroed  mean\n0.0   0.355   0.487\n0.1   0.315   0.998\n1.0   0.324   0.771\n1.1   0.211   0.257",
+ "constant": "head  length of mean  typical distance from it\n0.0   2.43            1.72\n0.1   2.35            0.13\n1.0   1.99            1.28\n1.1   1.19            1.79",
+ "patch-one": "When Mary and John went to the store , Mary gave a drink to\nhead  P(Mary)  P(John)\n0.0   0.001    0.957\n0.1   0.994    0.001\n1.0   0.985    0.004\n1.1   0.995    0.000",
+ "patch": "head  same answer  the other name\n0.0   0.005        0.981\n0.1   0.998        0.000\n1.0   0.993        0.000\n1.1   0.998        0.000",
+ "ans-norm": "tensor(2.5000) tensor(1.1180)\ntensor([-1.3416, -0.4472,  0.4472,  1.3416])\ntensor([-1.3416, -0.4472,  0.4472,  1.3416])\ntensor([-1.3416, -0.4472,  0.4472,  1.3416])",
+ "ans-params": "2362368 4722432 3072 7087872",
+ "ans-names": "After Rosa and Finn arrived at the station , Finn handed the drink to\nAfter Anna and Finn arrived at the station , Finn handed the drink to\npatched      answer was the first name  the second name\n1.0          0.550                      0.000\n1.1          0.166                      1.000\n1.0 and 1.1  0.997                      1.000",
+ "ans-one": "4448"
+}
