@@ -2,6 +2,8 @@
 
 The companion repository for the book *Deep Learning, Traced: One image and one sentence
 followed through a CNN and a transformer, from the arithmetic to the PyTorch*.
+The book, with a free sample of Chapter 1, is at
+[uresk.net/workbooks/deep-learning-traced](https://uresk.net/workbooks/deep-learning-traced).
 
 Every listing in the book is a region of a script here, and the block marked *prints* under a
 listing is that script's output.
